@@ -1,0 +1,24 @@
+body {
+    background-color: #f4f7fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .card {
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+  }
+  
+  .btn-emergency {
+    margin: 10px;
+    padding: 20px;
+    width: 100%;
+    font-size: 1.2rem;
+  }
+  
+  .status-updates {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e9f7ef;
+    border-left: 5px solid #28a745;
+  }
+  
