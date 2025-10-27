@@ -31,6 +31,7 @@ const ResponderDashboard = ({ responderId }) => {
               <strong>Description:</strong> {emergency.description || "N/A"} <br />
               <strong>Location:</strong> {emergency.location?.latitude}, {emergency.location?.longitude} <br />
               <strong>Status:</strong> {emergency.status} <br />
+              <strong>Google Map:<a>{emergency.mapsLink} </a> </strong>
             </Card.Text>
 
             {emergency.mediaUrl && (

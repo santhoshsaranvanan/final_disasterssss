@@ -41,38 +41,56 @@ const UserDashboard = () => {
     }
   }, [voice]);
 
+  // ✅ Updated function to fetch current location when button clicked
   const handleCustomReport = async (type) => {
-    if (!coords || !coords.latitude || !coords.longitude) {
-      toast.error("Location not available. Please enable location access.");
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser.");
       return;
     }
 
-    const formData = new FormData();
-    formData.append("type", type);
-    formData.append("latitude", coords.latitude);
-    formData.append("longitude", coords.longitude);
-    formData.append("description", description);
-    if (media) formData.append("media", media);
-    if (voice) formData.append("voice", voice, "voice-message.webm");
+    toast.info("Fetching your current location...");
 
-    try {
-      const action = await dispatch(reportEmergency(formData));
-      const id = action?.payload?.emergencyId;
-      if (id) {
-        setEmergencyId(id);
-        toast.success(`${type} emergency reported!`);
-      } else {
-        toast.error("Failed to retrieve emergency ID.");
-      }
-    } catch (err) {
-      toast.error("Failed to report emergency.");
-    }
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        const formData = new FormData();
+        formData.append("type", type);
+        formData.append("latitude", latitude);
+        formData.append("longitude", longitude);
+        formData.append("description", description);
+        if (media) formData.append("media", media);
+        if (voice) formData.append("voice", voice, "voice-message.webm");
+
+        try {
+          const action = await dispatch(reportEmergency(formData));
+          const id = action?.payload?.emergencyId;
+          if (id) {
+            setEmergencyId(id);
+            toast.success(`${type} emergency reported successfully!`);
+          } else {
+            toast.error("Failed to retrieve emergency ID.");
+          }
+        } catch (err) {
+          toast.error("Failed to report emergency.");
+        }
+      },
+      (error) => {
+        console.error("Location error:", error);
+        toast.error("Unable to fetch your location. Please enable GPS.");
+      },
+      { enableHighAccuracy: true,
+    timeout: 15000,
+    maximumAge: 0, }
+    );
   };
 
   return (
     <div className="container mt-4">
       <h2 className="mb-3">Report Emergency</h2>
 
+      {/* Keep your location fetcher if you want to auto-detect on load */}
       <LocationFetcher onLocationDetected={(c) => setCoords(c)} />
 
       <div className="d-flex flex-wrap">

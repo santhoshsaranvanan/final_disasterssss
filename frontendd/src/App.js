@@ -27,14 +27,14 @@ import ResponderDashboard from './pages/ResponderDashboard';
 
 function App() {
   useEffect(() => {
-    store.dispatch(loadUser)
+    store.dispatch(loadUser())
     // async function getStripeApiKey(){
     //   const {data} = await axios.get('/api/v1/stripeapi')
     //   setStripeApiKey(data.stripeApiKey)
     // }
     // getStripeApiKey()
   },[])
-  const responderId = '681593298af4c6fe3b585dac';
+  const responderId = '68ff1552afa539c4943c8062';
   return (
     <Router>
       <div className="App">

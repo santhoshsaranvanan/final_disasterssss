@@ -15,6 +15,7 @@ const store = configureStore({
   reducer,
   // No need to manually add thunk - it's included by default
   middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
+  
 });
 
 export default store;

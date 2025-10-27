@@ -4,6 +4,7 @@ import { toast } from 'react-toastify';
 export const fetchAssignedEmergencies = (responderId) => async (dispatch) => {
   try {
     const { data } = await api.getAssignedEmergencies(responderId);
+    // console.log("dataaaaaaaaaaaaaaaaaasss",data)
     dispatch({ type: 'FETCH_ASSIGNED', payload: data });
   } catch (error) {
     toast.error('Failed to fetch emergencies');
